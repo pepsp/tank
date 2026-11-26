@@ -18,3 +18,11 @@ collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetection" index="0" unique_id=1710531386]
 shape = SubResource("SphereShape3D_v6k4a")
+
+[node name="DetectTimer" type="Timer" parent="." index="3" unique_id=513667594]
+one_shot = true
+
+[node name="CooldownTimer" type="Timer" parent="." index="4" unique_id=1361806118]
+
+[connection signal="timeout" from="DetectTimer" to="." method="_on_detect_timer_timeout"]
+[connection signal="timeout" from="CooldownTimer" to="." method="_on_cooldown_timer_timeout"]
