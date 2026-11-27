@@ -42,3 +42,6 @@ metadata/_edit_lock_ = true
 
 [node name="Enemy_Brown" parent="." unique_id=226076162 instance=ExtResource("4_lbhrr")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.092905, 0, -5)
+
+[node name="Enemy_Brown2" parent="." unique_id=903969647 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.726295, 0, 4.1150904)

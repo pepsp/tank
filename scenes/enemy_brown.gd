@@ -10,9 +10,6 @@ extends CharacterBody3D
 @onready var cooldown_timer: Timer = $CoolDownTimer
 
 
-var apuntando: bool = false
-
-
 func _ready() -> void:
 	pass
 	
@@ -33,10 +30,12 @@ func _physics_process(delta: float) -> void:
 
 
 func apuntar(objetivo: Vector3, delta) -> void:
-	var direccion = objetivo - cannon.global_position
+	var direccion = to_local(objetivo)
+
 	direccion.y = 0
-	var angulo_objetivo = atan2(direccion.x, direccion.z)
-	
+
+	var angulo_objetivo = atan2(direccion.x, direccion.z) + PI
+
 	cannon.rotation.y = lerp_angle(
 		cannon.rotation.y,
 		angulo_objetivo,

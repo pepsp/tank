@@ -23,7 +23,7 @@ shape = SubResource("SphereShape3D_v6k4a")
 one_shot = true
 
 [node name="CoolDownTimer" type="Timer" parent="." index="4" unique_id=1371707695]
-wait_time = 0.5
+wait_time = 0.3
 one_shot = true
 
 [connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
