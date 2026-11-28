@@ -5,7 +5,6 @@ extends RigidBody3D
 @export var max_rebotes := 1
 const TERRENO := 3
 
-
 func disparar(direccion: Vector3) -> void:
 	linear_velocity = direccion.normalized() * velocidad
 
@@ -28,6 +27,8 @@ func _on_body_entered(body: Node) -> void:
 		if rebotes > max_rebotes:
 			destroy()
 		return
+	if body is Tank:
+		body.die()
 	destroy()
 
 
