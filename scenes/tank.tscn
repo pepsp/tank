@@ -1,5 +1,7 @@
 [gd_scene format=4 uid="uid://dn2qd8twvwk7x"]
 
+[ext_resource type="Script" uid="uid://biqd5p2ffej7q" path="res://scenes/tank.gd" id="1_qrxud"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_avn3i"]
 resource_name = "material_0"
 transparency = 2
@@ -226,6 +228,7 @@ size = Vector3(0.58548546, 0.22409153, 0.6992135)
 [node name="Tank" type="CharacterBody3D" unique_id=226076162]
 collision_layer = 0
 collision_mask = 0
+script = ExtResource("1_qrxud")
 
 [node name="tank" type="Node3D" parent="." unique_id=826714138]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
@@ -241,7 +244,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1875)
 mesh = SubResource("ArrayMesh_k7s7x")
 
 [node name="PuntoDisparo" type="Marker3D" parent="tank/controller/cannon/cube" unique_id=1382247418]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09362924, -0.3586046)
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0, 0.047181934, -0.52188057)
 
 [node name="cube2" type="MeshInstance3D" parent="tank/controller/cannon/cube" unique_id=179213506]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)

@@ -1,29 +1,13 @@
 [gd_scene format=3 uid="uid://x4pj8d4okbai"]
 
-[ext_resource type="PackedScene" uid="uid://dn2qd8twvwk7x" path="res://scenes/tank.tscn" id="1_wasol"]
-[ext_resource type="Script" uid="uid://bslngicpfyw5g" path="res://scenes/enemy_brown.gd" id="2_v6k4a"]
-[ext_resource type="PackedScene" uid="uid://07jb7htad2y3" path="res://scenes/cannon_ball.tscn" id="3_vgl8y"]
+[ext_resource type="PackedScene" uid="uid://buj3wbkjq3k0d" path="res://scenes/enemy.tscn" id="1_v6k4a"]
+[ext_resource type="Script" uid="uid://bb4s383pdulsm" path="res://enemy_brown.gd" id="2_vgl8y"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_v6k4a"]
-radius = 10.0
+radius = 7.5
 
-[node name="Enemy_Brown" unique_id=226076162 groups=["enemies"] instance=ExtResource("1_wasol")]
-collision_layer = 2
-collision_mask = 15
-script = ExtResource("2_v6k4a")
-escena_cb = ExtResource("3_vgl8y")
+[node name="EnemyBrown" unique_id=226076162 instance=ExtResource("1_v6k4a")]
+script = ExtResource("2_vgl8y")
 
-[node name="PlayerDetection" type="Area3D" parent="." index="2" unique_id=637102838]
-collision_layer = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetection" index="0" unique_id=1710531386]
+[node name="CollisionShape3D" parent="PlayerDetection" parent_id_path=PackedInt32Array(1119837102) index="0" unique_id=339936796]
 shape = SubResource("SphereShape3D_v6k4a")
-
-[node name="ShootTimer" type="Timer" parent="." index="3" unique_id=1766012829]
-one_shot = true
-
-[node name="CoolDownTimer" type="Timer" parent="." index="4" unique_id=1371707695]
-wait_time = 0.3
-one_shot = true
-
-[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]

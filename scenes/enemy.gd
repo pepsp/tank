@@ -1,4 +1,4 @@
-extends CharacterBody3D
+extends "res://scenes/tank.gd"
 
 @export var escena_cb: PackedScene
 @export var vel_giro_canon: float = 3.6
@@ -6,26 +6,8 @@ extends CharacterBody3D
 @onready var punto_disparo: Marker3D = $tank/controller/cannon/cube/PuntoDisparo
 @onready var cannon: Node3D = $tank/controller/cannon
 @onready var area_3d: Area3D = $PlayerDetection
-@onready var shoot_timer: Timer = $ShootTimer
 @onready var cooldown_timer: Timer = $CoolDownTimer
-
-
-func _ready() -> void:
-	pass
-	
-
-
-func _physics_process(delta: float) -> void:
-	if cooldown_timer.is_stopped():
-		var overlapping_bodies = area_3d.get_overlapping_bodies()
-		for body in overlapping_bodies:
-			if body is CharacterBody3D:
-				var objetivo: Vector3 = body.global_position
-				apuntar(objetivo, delta)
-				if shoot_timer.is_stopped():
-					shoot_timer.start()
-	else:
-		return
+@onready var shoot_timer: Timer = $ShootTimer
 
 
 

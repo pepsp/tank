@@ -1,5 +1,5 @@
 
-extends CharacterBody3D
+extends "res://scenes/tank.gd"
 
 @export var escena_cb: PackedScene
 @onready var punto_disparo: Marker3D = $tank/controller/cannon/cube/PuntoDisparo
@@ -23,7 +23,7 @@ var active_cbs := 0
 func _process(delta: float) -> void:
 	_apuntar_canon(delta)
 	if Input.is_action_just_pressed("shoot") and shots_timer.is_stopped():
-		_disparar()
+		disparar()
 		shots_timer.start()
 
 func _physics_process(delta: float) -> void:
@@ -83,7 +83,7 @@ func _mover_tanque(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, velocidad)
 		velocity.z = move_toward(velocity.z, 0, velocidad)
 
-func _disparar():
+func disparar():
 	if active_cbs >= max_cbs:
 		return
 	raycast_colision.force_raycast_update()
