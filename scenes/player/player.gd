@@ -1,5 +1,5 @@
 
-extends "res://scenes/tank.gd"
+extends "res://scenes/tank/tank.gd"
 
 @export var escena_cb: PackedScene
 @onready var punto_disparo: Marker3D = $tank/controller/cannon/cube/PuntoDisparo

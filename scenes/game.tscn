@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://b1upp6gkrgseb"]
 
 [ext_resource type="Script" uid="uid://nnue8w1otgbg" path="res://scenes/game.gd" id="1_lnu2h"]
-[ext_resource type="PackedScene" uid="uid://bip0786jkj4e3" path="res://scenes/player.tscn" id="1_uwrxv"]
-[ext_resource type="PackedScene" uid="uid://ikad7uuoc1s2" path="res://scenes/level.tscn" id="2_yqjtg"]
-[ext_resource type="PackedScene" uid="uid://x4pj8d4okbai" path="res://scenes/enemy_brown.tscn" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://bip0786jkj4e3" path="res://scenes/player/player.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://ikad7uuoc1s2" path="res://scenes/level/level.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://x4pj8d4okbai" path="res://scenes/enemy/enemy_brown.tscn" id="4_lbhrr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8cj0n"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -41,7 +41,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0035982132, 0, 4.9500265)
 metadata/_edit_lock_ = true
 
 [node name="Enemy_Brown" parent="." unique_id=226076162 instance=ExtResource("4_lbhrr")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.092905, 0, -5)
+transform = Transform3D(-0.43549812, 0, 0.90018964, 0, 1, 0, -0.90018964, 0, -0.43549812, 8.978815, 0, -2.9042456)
+vel_giro_canon = 3.6
 
 [node name="Enemy_Brown2" parent="." unique_id=903969647 instance=ExtResource("4_lbhrr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.726295, 0, 4.1150904)
+vel_giro_canon = 3.6

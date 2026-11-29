@@ -1,13 +1,17 @@
-extends "res://scenes/tank.gd"
+extends "res://scenes/tank/tank.gd"
 
 @export var escena_cb: PackedScene
-@export var vel_giro_canon: float = 3.6
+@export var vel_giro_canon: float = 4
 
 @onready var punto_disparo: Marker3D = $tank/controller/cannon/cube/PuntoDisparo
 @onready var cannon: Node3D = $tank/controller/cannon
 @onready var area_3d: Area3D = $PlayerDetection
 @onready var cooldown_timer: Timer = $CoolDownTimer
 @onready var shoot_timer: Timer = $ShootTimer
+
+@onready var vision_ce: RayCast3D = $tank/controller/cannon/cube/VisionRayCast
+@onready var vision_iz: RayCast3D = $tank/controller/cannon/cube/VisionRayCast2
+@onready var vision_de: RayCast3D = $tank/controller/cannon/cube/VisionRayCast3
 
 
 

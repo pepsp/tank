@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://x4pj8d4okbai"]
+
+[ext_resource type="PackedScene" uid="uid://buj3wbkjq3k0d" path="res://scenes/enemy/enemy.tscn" id="1_v6k4a"]
+[ext_resource type="Script" uid="uid://bb4s383pdulsm" path="res://scenes/enemy/enemy_brown.gd" id="2_vgl8y"]
+
+[node name="EnemyBrown" unique_id=226076162 instance=ExtResource("1_v6k4a")]
+script = ExtResource("2_vgl8y")

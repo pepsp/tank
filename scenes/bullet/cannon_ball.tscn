@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://07jb7htad2y3"]
 
-[ext_resource type="Script" uid="uid://kuba1lab64jf" path="res://scenes/cannon_ball.gd" id="1_4105j"]
+[ext_resource type="Script" uid="uid://kuba1lab64jf" path="res://scenes/bullet/cannon_ball.gd" id="1_0fwp0"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4105j"]
 friction = 0.0
@@ -62,7 +62,7 @@ contact_monitor = true
 max_contacts_reported = 4
 linear_damp_mode = 1
 angular_damp_mode = 1
-script = ExtResource("1_4105j")
+script = ExtResource("1_0fwp0")
 
 [node name="blockbench_export" type="Node3D" parent="." unique_id=1138997027]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
