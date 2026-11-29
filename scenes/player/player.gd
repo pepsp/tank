@@ -13,7 +13,7 @@ var active_cbs := 0
 
 @export var vel_giro: float = 9.1
 @export var vel_giro_canon: float = 8.5
-@export var velocidad: float = 4.5
+@export var velocidad: float = 4.2
 
 @onready var cannon: Node3D = $tank/controller/cannon
 @onready var body2: Node3D = $tank/controller/body2

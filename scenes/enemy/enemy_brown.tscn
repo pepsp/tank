@@ -5,3 +5,10 @@
 
 [node name="EnemyBrown" unique_id=226076162 instance=ExtResource("1_v6k4a")]
 script = ExtResource("2_vgl8y")
+vel_giro_canon = 2.0
+
+[node name="VisionRayCast2" parent="tank/controller/cannon/cube" parent_id_path=PackedInt32Array(1578024388) index="2" unique_id=1237189181]
+transform = Transform3D(0.995396, 0, 0.09584574, 0, 0.9999998, 0, -0.09584574, 0, 0.995396, 0, 0.104502454, -1.4901161e-08)
+
+[node name="VisionRayCast3" parent="tank/controller/cannon/cube" parent_id_path=PackedInt32Array(1578024388) index="4" unique_id=720730170]
+transform = Transform3D(0.995396, 0, -0.09584574, 0, 0.9999998, 0, 0.09584574, 0, 0.995396, 0, 0.104502454, -1.4901161e-08)

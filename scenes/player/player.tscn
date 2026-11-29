@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bip0786jkj4e3"]
 
-[ext_resource type="PackedScene" uid="uid://dn2qd8twvwk7x" path="res://scenes/tank.tscn" id="1_3vyb7"]
+[ext_resource type="PackedScene" uid="uid://g2o34wkay1b3" path="res://scenes/tank/tank.tscn" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://bnbmgujb4ua05" path="res://scenes/player/player.gd" id="2_g2els"]
 [ext_resource type="PackedScene" uid="uid://07jb7htad2y3" path="res://scenes/bullet/cannon_ball.tscn" id="3_qhqgy"]
 
@@ -12,7 +12,7 @@ escena_cb = ExtResource("3_qhqgy")
 max_cbs = 5
 vel_giro = 9.1
 vel_giro_canon = 8.5
-velocidad = 4.5
+velocidad = 4.2
 
 [node name="RayCast3D" type="RayCast3D" parent="tank/controller/cannon/cube" parent_id_path=PackedInt32Array(1578024388) index="2" unique_id=42933106]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0, 0.09272735, 0.4303313)

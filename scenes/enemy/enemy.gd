@@ -1,7 +1,7 @@
 extends "res://scenes/tank/tank.gd"
 
 @export var escena_cb: PackedScene
-@export var vel_giro_canon: float = 4
+@export var vel_giro_canon: float = 2
 
 @onready var punto_disparo: Marker3D = $tank/controller/cannon/cube/PuntoDisparo
 @onready var cannon: Node3D = $tank/controller/cannon

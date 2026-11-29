@@ -18,6 +18,8 @@ func _physics_process(delta: float) -> void:
 				or vision_iz.get_collider() == body
 				or vision_de.get_collider() == body
 			)
-
+			if !detectado:
+				shoot_timer.stop()
+				return
 			if detectado and shoot_timer.is_stopped():
 				shoot_timer.start()
