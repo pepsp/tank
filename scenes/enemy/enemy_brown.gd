@@ -3,6 +3,7 @@ extends "res://scenes/enemy/enemy.gd"
 
 
 func _physics_process(delta: float) -> void:
+	play_cannon_sounds(delta)
 	if not cooldown_timer.is_stopped():
 		return
 

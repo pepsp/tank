@@ -1,4 +1,3 @@
-
 extends "res://scenes/tank/tank.gd"
 
 @export var escena_cb: PackedScene
@@ -15,16 +14,17 @@ var active_cbs := 0
 @export var vel_giro_canon: float = 8.5
 @export var velocidad: float = 4.2
 
-@onready var cannon: Node3D = $tank/controller/cannon
-@onready var body2: Node3D = $tank/controller/body2
-@onready var collision: CollisionShape3D = $CollisionShape3D_CB
+
 
 
 func _process(delta: float) -> void:
 	_apuntar_canon(delta)
+	play_cannon_sounds(delta)
+	
 	if Input.is_action_just_pressed("shoot") and shots_timer.is_stopped():
 		disparar()
 		shots_timer.start()
+		
 
 func _physics_process(delta: float) -> void:
 	if movement_timer.is_stopped():
@@ -33,6 +33,7 @@ func _physics_process(delta: float) -> void:
 
 func _apuntar_canon(delta: float) -> void:
 	var camara := get_viewport().get_camera_3d()
+	
 	if camara == null:
 		return
 
@@ -40,7 +41,6 @@ func _apuntar_canon(delta: float) -> void:
 	var origen := camara.project_ray_origin(mouse_pos)
 	var dir := camara.project_ray_normal(mouse_pos)
 
-	# Plano horizontal a la altura del cañón
 	var plano := Plane(Vector3.UP, cannon.global_position.y)
 	var punto = plano.intersects_ray(origen, dir)
 	if punto == null:
@@ -49,14 +49,14 @@ func _apuntar_canon(delta: float) -> void:
 	var hacia_mouse: Vector3 = punto - cannon.global_position
 	hacia_mouse.y = 0.0
 
-	# Zona muerta: mouse casi encima del cañón
 	if hacia_mouse.length() < 0.3:
 		return
 
-	# Frente del cañón = -Z
 	var angulo_global := atan2(-hacia_mouse.x, -hacia_mouse.z)
 	cannon.global_rotation.y = lerp_angle(cannon.global_rotation.y, angulo_global, vel_giro_canon * delta)
 
+	
+	
 func _mover_tanque(delta: float) -> void:
 	var input_dir := Input.get_vector("left", "right", "up", "down")
 	var direction := Vector3(input_dir.x, 0, input_dir.y).normalized()

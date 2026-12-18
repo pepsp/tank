@@ -34,7 +34,6 @@ wait_time = 0.15
 one_shot = true
 
 [node name="ShootTimer" type="Timer" parent="." index="3" unique_id=1359654575]
-wait_time = 1.5
 one_shot = true
 
 [node name="PlayerDetection" type="Area3D" parent="." index="4" unique_id=1119837102]
