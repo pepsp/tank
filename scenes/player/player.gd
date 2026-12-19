@@ -20,6 +20,7 @@ var active_cbs := 0
 func _process(delta: float) -> void:
 	_apuntar_canon(delta)
 	play_cannon_sounds(delta)
+	play_move_sounds(delta)
 	
 	if Input.is_action_just_pressed("shoot") and shots_timer.is_stopped():
 		disparar()
@@ -66,6 +67,7 @@ func _mover_tanque(delta: float) -> void:
 		var angulo_cuerpo: float = atan2(-direction.x, -direction.z)
 		var diferencia: float = wrapf(angulo_cuerpo - rot_actual, -PI, PI)
 		var velocidad_final: float = velocidad
+		is_moving = true
 
 		# Si el giro es mayor a 90°, el tanque va en reversa en vez de girar
 		if abs(diferencia) > PI / 2:
@@ -82,6 +84,7 @@ func _mover_tanque(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, velocidad)
 		velocity.z = move_toward(velocity.z, 0, velocidad)
+		is_moving = false
 
 func disparar():
 	if active_cbs >= max_cbs:

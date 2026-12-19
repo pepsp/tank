@@ -2,11 +2,14 @@ extends CharacterBody3D
 class_name Tank
 
 @onready var cannon_isrotating := false
+@onready var is_moving := false
 @onready var cannon_SFX = $cannonSFX
+@onready var move_SFX = $movingSFX
 @onready var cannon: Node3D = $tank/controller/cannon
 @onready var body2: Node3D = $tank/controller/body2
 @onready var collision: CollisionShape3D = $CollisionShape3D_CB
 @onready var rotacion_anterior : float = 0.0
+
 
 
 func die():
@@ -32,3 +35,17 @@ func play_cannon_sounds(delta):
 	else:
 		if cannon_SFX.playing:
 			cannon_SFX.stop()
+
+func play_move_sounds(delta):
+	if is_moving:
+		if not move_SFX.playing:
+			move_SFX.play()
+			
+		move_SFX.pitch_scale = lerp(move_SFX.pitch_scale, 1.15, delta * 2)
+	else:
+		move_SFX.pitch_scale = lerp(move_SFX.pitch_scale, 1.0, delta * 20)
+		
+		if move_SFX.pitch_scale <= 1.01:
+			move_SFX.pitch_scale = 1.0
+			move_SFX.stop()
+		
