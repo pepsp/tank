@@ -1,15 +1,9 @@
 extends "res://scenes/tank/tank.gd"
 
-@export var escena_cb: PackedScene
-@onready var punto_disparo: Marker3D = $tank/controller/cannon/cube/PuntoDisparo
+
 @onready var shots_timer = $ShotsTimer
 @onready var movement_timer = $MovementTimer
 @onready var raycast_colision = $tank/controller/cannon/cube/RayCast3D
-@export var max_cbs = 5
-var active_cbs := 0
-
-
-
 @export var vel_giro: float = 9.1
 @export var vel_giro_canon: float = 8.5
 @export var velocidad: float = 4.2
@@ -86,23 +80,13 @@ func _mover_tanque(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, velocidad)
 		is_moving = false
 
+
+	
 func disparar():
-	if active_cbs >= max_cbs:
-		return
+	super.disparar()
 	raycast_colision.force_raycast_update()
 	if raycast_colision.is_colliding():
 		return
-		
-	var cb = escena_cb.instantiate()
-	get_tree().current_scene.add_child(cb)
-	cb.global_transform = punto_disparo.global_transform
-	cb.disparar(-punto_disparo.global_basis.z)
-	active_cbs += 1
-	cb.tree_exiting.connect(_on_cb_destroyed)
 	movement_timer.start()
-	
-func _on_cb_destroyed() -> void:
-	active_cbs -= 1
-	
 	
 	

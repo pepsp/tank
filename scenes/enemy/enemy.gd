@@ -1,9 +1,6 @@
 extends "res://scenes/tank/tank.gd"
 
-@export var escena_cb: PackedScene
 @export var vel_giro_canon: float = 2
-
-@onready var punto_disparo: Marker3D = $tank/controller/cannon/cube/PuntoDisparo
 
 @onready var area_3d: Area3D = $PlayerDetection
 @onready var cooldown_timer: Timer = $CoolDownTimer
@@ -29,16 +26,7 @@ func apuntar(objetivo: Vector3, delta) -> void:
 	)
 
 
-func disparar() -> void:
-	if escena_cb == null:
-		return
 
-	var cb = escena_cb.instantiate()
-	get_tree().current_scene.add_child(cb)
-
-	cb.global_transform = punto_disparo.global_transform
-	cb.disparar(-punto_disparo.global_basis.z)
-	cooldown_timer.start()
 
 
 func _on_shoot_timer_timeout() -> void:

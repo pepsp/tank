@@ -9,6 +9,11 @@ class_name Tank
 @onready var body2: Node3D = $tank/controller/body2
 @onready var collision: CollisionShape3D = $CollisionShape3D_CB
 @onready var rotacion_anterior : float = 0.0
+@onready var shoot_SFX = $shootSFX
+@export var escena_cb: PackedScene
+@onready var punto_disparo: Marker3D = $tank/controller/cannon/cube/PuntoDisparo
+@export var max_cbs = 5
+var active_cbs := 0
 
 
 
@@ -48,4 +53,25 @@ func play_move_sounds(delta):
 		if move_SFX.pitch_scale <= 1.01:
 			move_SFX.pitch_scale = 1.0
 			move_SFX.stop()
+
+func play_shoot_sounds():
+	shoot_SFX.pitch_scale = randf_range(1.0,1.8)
+	shoot_SFX.play()
+	
+
+func disparar():
+	
+	if active_cbs >= max_cbs:
+		return
 		
+	var cb = escena_cb.instantiate()
+	get_tree().current_scene.add_child(cb)
+	cb.global_transform = punto_disparo.global_transform
+	cb.disparar(-punto_disparo.global_basis.z)
+	active_cbs += 1
+	cb.tree_exiting.connect(_on_cb_destroyed)
+	play_shoot_sounds()
+
+func _on_cb_destroyed() -> void:
+	active_cbs -= 1
+	
