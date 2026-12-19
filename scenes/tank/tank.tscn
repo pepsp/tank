@@ -283,5 +283,7 @@ metadata/_edit_lock_ = true
 
 [node name="cannonSFX" type="AudioStreamPlayer3D" parent="." unique_id=2112431847]
 stream = ExtResource("2_x633a")
+bus = &"SFX"
 
 [node name="movingSFX" type="AudioStreamPlayer3D" parent="." unique_id=86415873]
+bus = &"SFX"
